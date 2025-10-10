@@ -1,0 +1,103 @@
+<div class="container">
+  <div class="main-content">
+    <div class="image-section">
+      <img [src]="photoUrl" alt="Library Image" class="company-image">
+    </div>
+
+    <div class="content-section">
+      <h1>{{ title }}</h1>
+      
+      <p class="subtitle-text">{{ subtitle }}</p>
+      
+      <p class="mission-text">{{ mission }}</p>
+      
+      <p>Our platform gives you instant access to a vast collection of books from around the world. Whether you're looking for classic literature, modern fiction, or educational materials, we've got you covered. Start reading today and join thousands of book lovers who trust ReadFree for their daily reading needs.</p>
+      
+      <p>With our easy-to-use browser-based reader, you can pick up where you left off on any device. Create bookmarks, highlight passages, and take notes as you read. Your reading experience is seamlessly synchronized across all your devices.</p>
+      
+      <div class="interaction-section">
+        <div class="likes-container" [class.highlight]="likes >= 5">
+          <p class="likes-text">Members who love us: {{ likes }}</p>
+          <button (click)="incrementLikes()" class="btn btn-like">👍 I Love This Service</button>
+        </div>
+        
+        <div class="toggle-container">
+          <button (click)="toggleThankYouMessage()" class="btn btn-toggle">
+            {{ showThankYouMessage ? 'Hide Message' : 'Show Welcome Message' }}
+          </button>
+          <p *ngIf="showThankYouMessage" class="thank-you-message">
+            Thank you for visiting ReadFree! We're excited to be your reading companion. 🌟
+          </p>
+        </div>
+      </div>
+
+      <div class="visitor-section">
+        <h3>Join Our Community!</h3>
+        
+        <div class="input-group">
+          <label for="visitorName">Your Name:</label>
+          <input 
+            type="text" 
+            id="visitorName"
+            [(ngModel)]="visitorName" 
+            placeholder="Enter your name..."
+            class="input-field">
+          <p *ngIf="visitorName" class="greeting">Hello, {{ visitorName }}! Welcome to ReadFree! 👋</p>
+        </div>
+        
+        <div class="input-group">
+          <label for="visitorEmail">Your Email:</label>
+          <input 
+            type="email" 
+            id="visitorEmail"
+            [(ngModel)]="visitorEmail" 
+            placeholder="your@email.com"
+            class="input-field"
+            [disabled]="subscribed">
+          <button 
+            (click)="subscribe()" 
+            [disabled]="isSubscribeDisabled || !visitorEmail"
+            class="btn btn-subscribe">
+            Subscribe to Newsletter
+          </button>
+          <p *ngIf="subscribed" class="subscription-message">
+            Thanks, {{ visitorEmail }}! Check your inbox for our welcome email. ✅
+          </p>
+          <button 
+            *ngIf="subscribed"
+            (click)="resetSubscription()" 
+            class="btn btn-reset">
+            Subscribe Again
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <app-books-list></app-books-list>
+
+  <footer class="contact-footer">
+    <div class="contact-info">
+      <div class="contact-item">
+        <h3>Location</h3>
+        <p>123 Library Street</p>
+        <p>Book City, BC 12345</p>
+      </div>
+      <div class="contact-item">
+        <h3>Email</h3>
+        <p>info@readfree.com</p>
+        <p>support@readfree.com</p>
+      </div>
+      <div class="contact-item">
+        <h3>Phone</h3>
+        <p>+1 (555) READ-BOOK</p>
+        <p>+1 (555) 987-6543</p>
+      </div>
+      <div class="contact-item">
+        <h3>Hours</h3>
+        <p>Open 24/7</p>
+        <p>Online Support Available</p>
+      </div>
+    </div>
+  </footer>
+</div>
