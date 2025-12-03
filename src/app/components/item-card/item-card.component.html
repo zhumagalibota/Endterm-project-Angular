@@ -1,0 +1,32 @@
+<div class="card" [routerLink]="['/items', getBookId()]">
+  <div class="card-cover">
+    <img 
+      *ngIf="book.cover_i" 
+      [src]="'https://covers.openlibrary.org/b/id/' + book.cover_i + '-M.jpg'" 
+      [alt]="book.title"
+      class="cover-image">
+    <div *ngIf="!book.cover_i" class="no-cover">!</div>
+  </div>
+  
+  <div class="card-content">
+    <h3 class="card-title">{{ book.title }}</h3>
+    
+    <p class="card-author" *ngIf="book.author_name && book.author_name.length > 0">
+      by {{ book.author_name[0] }}
+      <span *ngIf="book.author_name.length > 1"> & others</span>
+    </p>
+    
+    <div class="card-meta">
+      <span *ngIf="book.first_publish_year" class="meta-item">
+         {{ book.first_publish_year }}
+      </span>
+      <span *ngIf="book.edition_count" class="meta-item">
+         {{ book.edition_count }} editions
+      </span>
+    </div>
+    
+    <div class="card-action">
+      <span class="view-link">View Details →</span>
+    </div>
+  </div>
+</div>
