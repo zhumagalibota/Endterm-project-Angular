@@ -1,46 +1,35 @@
-<div class="items-container">
-  <div class="header">
-    <h1>Discover Books</h1>
-    <p>Search and explore our vast collection of books</p>
-    
-    <div class="search-section">
-      <div class="search-bar">
-        <input 
-          type="text" 
-          [(ngModel)]="searchQuery" 
-          (keyup.enter)="onSearch()"
-          placeholder="Search for books, authors, subjects..."
-          class="search-input">
-        <button (click)="onSearch()" class="search-btn">
-          Search
-        </button>
-        <button 
-          *ngIf="searchQuery" 
-          (click)="clearSearch()" 
-          class="clear-btn">
-          ✕ Clear
-        </button>
-      </div>
+<div class="items-list-container">
+  <div class="search-section">
+    <h1>browse books</h1>
+    <div class="search-box">
+      <input 
+        type="text" 
+        [(ngModel)]="searchQuery"
+        (keyup.enter)="search()"
+        placeholder="search for books..."
+        class="search-input">
+      <button (click)="search()" class="search-button">
+        search
+      </button>
     </div>
   </div>
 
-  <div *ngIf="loading" class="loading-state">
-    <div class="spinner"></div>
-    <p>Loading books...</p>
+  <div *ngIf="loading$ | async" class="loading">
+    <p>loading books...</p>
   </div>
 
-  <div *ngIf="error" class="error-message">
-    {{ error }}
+  <div *ngIf="error$ | async as error" class="error">
+    <p>{{ error }}</p>
   </div>
 
-  <div *ngIf="!loading && !error && books.length === 0" class="no-results">
-    <p>No books found. Try a different search term.</p>
-  </div>
-
-  <div class="books-grid" *ngIf="!loading && books.length > 0">
+  <div *ngIf="!(loading$ | async) && !(error$ | async)" class="items-grid">
     <app-item-card 
-      *ngFor="let book of books" 
-      [book]="book">
+      *ngFor="let item of items$ | async" 
+      [book]="item">
     </app-item-card>
+  </div>
+
+  <div *ngIf="!(loading$ | async) && !(error$ | async) && (items$ | async)?.length === 0" class="empty-state">
+    <p>no books found</p>
   </div>
 </div>

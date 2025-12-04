@@ -1,9 +1,13 @@
-import { Component, OnInit, inject } from '@angular/core';
+import { Component, inject, OnInit } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
-import { Router, ActivatedRoute } from '@angular/router';
-import { ItemsService, Book } from '../../services/items.service';
+import { ActivatedRoute, Router } from '@angular/router';
+import { Store } from '@ngrx/store';
+import { Observable } from 'rxjs';
 import { ItemCardComponent } from '../item-card/item-card.component';
+import { Book } from '../../services/items.service';
+import * as ItemsActions from '../../items/state/items.actions';
+import * as ItemsSelectors from '../../items/state/items.selectors';
 
 @Component({
   selector: 'app-items-list',
@@ -13,54 +17,33 @@ import { ItemCardComponent } from '../item-card/item-card.component';
   styleUrls: ['./items-list.component.css']
 })
 export class ItemsListComponent implements OnInit {
-  books: Book[] = [];
-  loading = false;
-  error = '';
   searchQuery = '';
   
-  private itemsService = inject(ItemsService);
-  private router = inject(Router);
+  items$: Observable<Book[]>;
+  loading$: Observable<boolean>;
+  error$: Observable<string | null>;
+
+  private store = inject(Store);
   private route = inject(ActivatedRoute);
+  private router = inject(Router);
+
+  constructor() {
+    this.items$ = this.store.select(ItemsSelectors.selectItems);
+    this.loading$ = this.store.select(ItemsSelectors.selectListLoading);
+    this.error$ = this.store.select(ItemsSelectors.selectListError);
+  }
 
   ngOnInit() {
-    // Subscribe to query params to handle URL changes
     this.route.queryParams.subscribe(params => {
       this.searchQuery = params['q'] || '';
-      this.loadBooks();
+      this.store.dispatch(ItemsActions.loadItems({ query: this.searchQuery }));
     });
   }
 
-  loadBooks() {
-    this.loading = true;
-    this.error = '';
-    
-    this.itemsService.getItems(this.searchQuery).subscribe({
-      next: (data) => {
-        this.books = data;
-        this.loading = false;
-      },
-      error: (err) => {
-        this.error = 'Failed to load books. Please try again.';
-        this.loading = false;
-        console.error('Error loading books:', err);
-      }
-    });
-  }
-
-  onSearch() {
-    // Update URL with search query
+  search() {
     this.router.navigate([], {
       relativeTo: this.route,
-      queryParams: { q: this.searchQuery || null },
-      queryParamsHandling: 'merge'
-    });
-  }
-
-  clearSearch() {
-    this.searchQuery = '';
-    this.router.navigate([], {
-      relativeTo: this.route,
-      queryParams: { q: null },
+      queryParams: { q: this.searchQuery },
       queryParamsHandling: 'merge'
     });
   }
