@@ -21,7 +21,7 @@ export class SignupComponent {
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  signup() {
+  async signup() {
     if (!this.email || !this.password) {
       this.error = 'please enter email and password';
       return;
@@ -40,15 +40,13 @@ export class SignupComponent {
     this.loading = true;
     this.error = '';
 
-    this.authService.signup(this.email, this.password).subscribe({
-      next: () => {
-        this.loading = false;
-        this.router.navigate(['/profile']);
-      },
-      error: (err) => {
-        this.loading = false;
-        this.error = err;
-      }
-    });
+    try {
+      await this.authService.signup(this.email, this.password);
+      this.loading = false;
+      this.router.navigate(['/profile']);
+    } catch (err: any) {
+      this.loading = false;
+      this.error = err.message || 'Signup failed. Please try again.';
+    }
   }
 }

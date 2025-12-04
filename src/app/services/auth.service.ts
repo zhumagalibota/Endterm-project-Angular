@@ -1,29 +1,39 @@
 import { Injectable, inject } from '@angular/core';
-import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, user, User } from '@angular/fire/auth';
+import { 
+  Auth, 
+  createUserWithEmailAndPassword, 
+  signInWithEmailAndPassword, 
+  signOut, 
+  user,
+  User
+} from '@angular/fire/auth';
 import { Observable, from } from 'rxjs';
+import { map } from 'rxjs/operators';
 
 @Injectable({
   providedIn: 'root'
 })
 export class AuthService {
   private auth: Auth = inject(Auth);
-  currentUser$: Observable<User | null> = user(this.auth);
+  
+  // Changed from authState() to user()
+  currentUser$ = user(this.auth);
 
-  signup(email: string, password: string): Observable<any> {
+  signup(email: string, password: string): Observable<User> {
     return from(
       createUserWithEmailAndPassword(this.auth, email, password)
-        .then(result => result.user)
-        .catch(error => {
+        .then((userCredential) => userCredential.user)
+        .catch((error: any) => {
           throw this.handleError(error);
         })
     );
   }
 
-  login(email: string, password: string): Observable<any> {
+  login(email: string, password: string): Observable<User> {
     return from(
       signInWithEmailAndPassword(this.auth, email, password)
-        .then(result => result.user)
-        .catch(error => {
+        .then((userCredential) => userCredential.user)
+        .catch((error: any) => {
           throw this.handleError(error);
         })
     );
