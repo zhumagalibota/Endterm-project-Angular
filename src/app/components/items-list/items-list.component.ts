@@ -6,6 +6,7 @@ import { Store } from '@ngrx/store';
 import { Observable } from 'rxjs';
 import { ItemCardComponent } from '../item-card/item-card.component';
 import { Book } from '../../services/items.service';
+import { OfflineService } from '../../services/offline.service';
 import * as ItemsActions from '../../items/state/items.actions';
 import * as ItemsSelectors from '../../items/state/items.selectors';
 
@@ -22,15 +23,18 @@ export class ItemsListComponent implements OnInit {
   items$: Observable<Book[]>;
   loading$: Observable<boolean>;
   error$: Observable<string | null>;
+  online$: Observable<boolean>;
 
   private store = inject(Store);
   private route = inject(ActivatedRoute);
   private router = inject(Router);
+  private offlineService = inject(OfflineService);
 
   constructor() {
     this.items$ = this.store.select(ItemsSelectors.selectItems);
     this.loading$ = this.store.select(ItemsSelectors.selectListLoading);
     this.error$ = this.store.select(ItemsSelectors.selectListError);
+    this.online$ = this.offlineService.online$;
   }
 
   ngOnInit() {

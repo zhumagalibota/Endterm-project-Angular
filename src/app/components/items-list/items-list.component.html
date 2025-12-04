@@ -1,4 +1,8 @@
 <div class="items-list-container">
+  <div *ngIf="!(online$ | async)" class="offline-banner">
+    <p>you are offline - showing cached data</p>
+  </div>
+
   <div class="search-section">
     <h1>browse books</h1>
     <div class="search-box">
@@ -20,6 +24,7 @@
 
   <div *ngIf="error$ | async as error" class="error">
     <p>{{ error }}</p>
+    <p *ngIf="!(online$ | async)">check your internet connection</p>
   </div>
 
   <div *ngIf="!(loading$ | async) && !(error$ | async)" class="items-grid">
