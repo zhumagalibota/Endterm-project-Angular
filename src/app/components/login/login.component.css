@@ -1,111 +1,104 @@
 .login-container {
-  min-height: 100vh;
+  min-height: calc(100vh - 80px);
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1rem;
+  padding: 2rem;
+  background: white;
 }
 
 .login-card {
   background: white;
-  border-radius: 8px;
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
   max-width: 400px;
   width: 100%;
   padding: 2rem;
 }
 
-.login-header {
-  text-align: center;
+h1 {
+  font-size: 2rem;
   margin-bottom: 2rem;
+  color: black;
+  font-weight: normal;
 }
 
-.login-header h1 {
-  font-size: 1.5rem;
-  color: #333;
-  margin-bottom: 0.5rem;
-  font-weight: 600;
-}
-
-.login-header p {
-  color: #666;
-  font-size: 0.95rem;
-}
-
-.info-section {
-  margin-bottom: 1.5rem;
-}
-
-.info-section h2 {
-  font-size: 1.2rem;
-  color: #333;
-  margin-bottom: 0.75rem;
-  font-weight: 600;
-}
-
-.features-list {
-  margin: 1rem 0;
-}
-
-.feature-item {
+form {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
   gap: 0.5rem;
-  padding: 0.5rem 0;
-  color: #444;
-  font-size: 0.95rem;
 }
 
-.check-icon {
-  color: #4CAF50;
-  font-size: 1.1rem;
+label {
+  font-size: 0.9rem;
+  color: black;
 }
 
-.action-section {
-  margin-top: 2rem;
-  padding-top: 1.5rem;
-  border-top: 1px solid #eee;
-}
-
-.btn {
-  display: block;
-  width: 100%;
+input {
   padding: 0.75rem;
-  border: none;
-  border-radius: 4px;
   font-size: 1rem;
-  font-weight: 500;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-  margin-bottom: 0.75rem;
+  background: white;
+  color: black;
+  border: 1px solid #ccc;
 }
 
-.btn-primary {
-  background: #4CAF50;
-  color: white;
+input:focus {
+  outline: none;
+  border-color: #666;
 }
 
-.btn-primary:hover {
-  background: #45a049;
-}
-
-.btn-secondary {
+input:disabled {
   background: #f5f5f5;
-  color: #333;
-  border: 1px solid #ddd;
+  cursor: not-allowed;
 }
 
-.btn-secondary:hover {
-  background: #e9e9e9;
+.error-message {
+  background: #f5f5f5;
+  color: black;
+  padding: 0.75rem;
+  font-size: 0.9rem;
 }
 
-@media (max-width: 480px) {
+.submit-btn {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.link-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.link-section p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.link-section a {
+  color: black;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
   .login-card {
     padding: 1.5rem;
   }
-  
-  .login-header h1 {
-    font-size: 1.3rem;
+
+  h1 {
+    font-size: 1.5rem;
   }
 }

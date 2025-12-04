@@ -1,0 +1,16 @@
+{
+  "hosting": {
+    "public": "zhumagalibota/Angular_progecct_fall_25",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  }
+}

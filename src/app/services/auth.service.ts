@@ -1,0 +1,64 @@
+import { Injectable, inject } from '@angular/core';
+import { Auth, createUserWithEmailAndPassword, signInWithEmailAndPassword, signOut, user, User } from '@angular/fire/auth';
+import { Observable, from } from 'rxjs';
+
+@Injectable({
+  providedIn: 'root'
+})
+export class AuthService {
+  private auth: Auth = inject(Auth);
+  currentUser$: Observable<User | null> = user(this.auth);
+
+  signup(email: string, password: string): Observable<any> {
+    return from(
+      createUserWithEmailAndPassword(this.auth, email, password)
+        .then(result => result.user)
+        .catch(error => {
+          throw this.handleError(error);
+        })
+    );
+  }
+
+  login(email: string, password: string): Observable<any> {
+    return from(
+      signInWithEmailAndPassword(this.auth, email, password)
+        .then(result => result.user)
+        .catch(error => {
+          throw this.handleError(error);
+        })
+    );
+  }
+
+  logout(): Observable<void> {
+    return from(signOut(this.auth));
+  }
+
+  private handleError(error: any): string {
+    let message = 'an error occurred';
+    
+    switch (error.code) {
+      case 'auth/email-already-in-use':
+        message = 'email already in use';
+        break;
+      case 'auth/invalid-email':
+        message = 'invalid email address';
+        break;
+      case 'auth/weak-password':
+        message = 'password too weak';
+        break;
+      case 'auth/user-not-found':
+        message = 'user not found';
+        break;
+      case 'auth/wrong-password':
+        message = 'incorrect password';
+        break;
+      case 'auth/invalid-credential':
+        message = 'invalid credentials';
+        break;
+      default:
+        message = error.message || 'authentication failed';
+    }
+    
+    return message;
+  }
+}

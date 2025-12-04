@@ -1,0 +1,104 @@
+.signup-container {
+  min-height: calc(100vh - 80px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2rem;
+  background: white;
+}
+
+.signup-card {
+  background: white;
+  max-width: 400px;
+  width: 100%;
+  padding: 2rem;
+}
+
+h1 {
+  font-size: 2rem;
+  margin-bottom: 2rem;
+  color: black;
+  font-weight: normal;
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+label {
+  font-size: 0.9rem;
+  color: black;
+}
+
+input {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background: white;
+  color: black;
+  border: 1px solid #ccc;
+}
+
+input:focus {
+  outline: none;
+  border-color: #666;
+}
+
+input:disabled {
+  background: #f5f5f5;
+  cursor: not-allowed;
+}
+
+.error-message {
+  background: #f5f5f5;
+  color: black;
+  padding: 0.75rem;
+  font-size: 0.9rem;
+}
+
+.submit-btn {
+  padding: 0.75rem;
+  font-size: 1rem;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+  margin-top: 0.5rem;
+}
+
+.submit-btn:disabled {
+  background: #ccc;
+  cursor: not-allowed;
+}
+
+.link-section {
+  margin-top: 1.5rem;
+  text-align: center;
+}
+
+.link-section p {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.link-section a {
+  color: black;
+  text-decoration: underline;
+}
+
+@media (max-width: 768px) {
+  .signup-card {
+    padding: 1.5rem;
+  }
+
+  h1 {
+    font-size: 1.5rem;
+  }
+}

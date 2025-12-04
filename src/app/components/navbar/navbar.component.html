@@ -1,29 +1,52 @@
 <nav class="navbar">
   <div class="nav-container">
     <a routerLink="/" class="logo">
-      Library
+      readfree
     </a>
     <ul class="nav-links">
       <li>
         <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-          Home
+          home
         </a>
       </li>
       <li>
         <a routerLink="/about" routerLinkActive="active">
-          About
+          about
         </a>
       </li>
       <li>
         <a routerLink="/items" routerLinkActive="active">
-          Books
+          books
         </a>
       </li>
-      <li>
-        <a routerLink="/login" routerLinkActive="active">
-          Login
-        </a>
-      </li>
+      
+      <!-- Show when NOT logged in -->
+      <ng-container *ngIf="!user">
+        <li>
+          <a routerLink="/login" routerLinkActive="active">
+            login
+          </a>
+        </li>
+        <li>
+          <a routerLink="/signup" routerLinkActive="active">
+            signup
+          </a>
+        </li>
+      </ng-container>
+
+      <!-- Show when logged in -->
+      <ng-container *ngIf="user">
+        <li>
+          <a routerLink="/profile" routerLinkActive="active">
+            profile
+          </a>
+        </li>
+        <li>
+          <button (click)="logout()" class="logout-link">
+            logout
+          </button>
+        </li>
+      </ng-container>
     </ul>
   </div>
 </nav>

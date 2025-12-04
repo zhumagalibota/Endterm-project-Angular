@@ -1,0 +1,39 @@
+<div class="profile-container">
+  <div class="profile-card">
+    <h1>profile</h1>
+
+    <div *ngIf="loading" class="loading">
+      <p>loading...</p>
+    </div>
+
+    <div *ngIf="!loading && user" class="user-info">
+      <div class="info-item">
+        <span class="label">email:</span>
+        <span class="value">{{ user.email }}</span>
+      </div>
+
+      <div class="info-item">
+        <span class="label">user id:</span>
+        <span class="value">{{ user.uid }}</span>
+      </div>
+
+      <div class="info-item" *ngIf="user.metadata?.creationTime">
+        <span class="label">created:</span>
+        <span class="value">{{ user.metadata.creationTime | date:'short' }}</span>
+      </div>
+
+      <div class="info-item" *ngIf="user.metadata?.lastSignInTime">
+        <span class="label">last sign in:</span>
+        <span class="value">{{ user.metadata.lastSignInTime | date:'short' }}</span>
+      </div>
+
+      <button (click)="logout()" class="logout-btn">
+        logout
+      </button>
+    </div>
+
+    <div *ngIf="!loading && !user" class="no-user">
+      <p>no user found</p>
+    </div>
+  </div>
+</div>
