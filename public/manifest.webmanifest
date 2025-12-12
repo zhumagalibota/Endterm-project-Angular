@@ -1,12 +1,11 @@
 {
-  "name": "readfree - book browsing app",
-  "short_name": "readfree",
+  "name": "Book Library",
+  "short_name": "Books",
   "theme_color": "#000000",
   "background_color": "#ffffff",
   "display": "standalone",
   "scope": "/",
   "start_url": "/",
-  "orientation": "any",
   "icons": [
     {
       "src": "assets/icons/icon-72x72.png",

@@ -4,6 +4,7 @@ import { FormsModule } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { AuthService } from '../../services/auth.service';
 
+
 @Component({
   selector: 'app-login',
   standalone: true,
@@ -15,28 +16,23 @@ export class LoginComponent {
   email = '';
   password = '';
   loading = false;
-  error = '';
+  errorMessage = '';
 
   private authService = inject(AuthService);
   private router = inject(Router);
 
-  login() {
-    if (!this.email || !this.password) {
-      this.error = 'please enter email and password';
-      return;
-    }
-
+  onSubmit() {
+    this.errorMessage = '';
     this.loading = true;
-    this.error = '';
 
     this.authService.login(this.email, this.password).subscribe({
       next: () => {
         this.loading = false;
         this.router.navigate(['/profile']);
       },
-      error: (err) => {
+      error: (error) => {
+        this.errorMessage = error.message;
         this.loading = false;
-        this.error = err;
       }
     });
   }

@@ -1,0 +1,42 @@
+<div class="favorites-container">
+  <div class="header">
+    <h1>my favorites</h1>
+    <button 
+      *ngIf="favoriteBooks.length > 0" 
+      (click)="clearAll()"
+      class="clear-btn"
+    >
+      clear all
+    </button>
+  </div>
+
+  <div *ngIf="loading" class="loading">
+    loading favorites...
+  </div>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
+  </div>
+
+  <div *ngIf="!loading && favoriteBooks.length === 0" class="empty">
+    <p>no favorites yet</p>
+    <a routerLink="/items" class="browse-link">browse books</a>
+  </div>
+
+  <div *ngIf="!loading && favoriteBooks.length > 0" class="favorites-grid">
+    <div *ngFor="let book of favoriteBooks" class="favorite-item">
+      <a [routerLink]="['/items', getBookId(book.key)]" class="book-link">
+        <img [src]="getCoverUrl(book)" [alt]="book.title" class="book-cover">
+        <div class="book-info">
+          <h3>{{ book.title }}</h3>
+          <p class="author" *ngIf="book.authors && book.authors.length > 0">
+            {{ book.authors[0].name || 'Unknown' }}
+          </p>
+        </div>
+      </a>
+      <button (click)="removeFavorite(book.key)" class="remove-btn">
+        remove
+      </button>
+    </div>
+  </div>
+</div>

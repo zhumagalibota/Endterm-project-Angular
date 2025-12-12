@@ -1,40 +1,79 @@
-<div class="items-list-container">
-  <div *ngIf="!(online$ | async)" class="offline-banner">
-    <p>you are offline - showing cached data</p>
+<div class="items-container">
+   <div class="search-section">
+    <h1>browse books</h1>
+    <input 
+      type="text" 
+      [(ngModel)]="searchQuery"
+      (input)="onSearch(searchQuery)"
+      placeholder="search for books..."
+      class="search-input"
+    />
   </div>
 
-  <div class="search-section">
-    <h1>browse books</h1>
-    <div class="search-box">
-      <input 
-        type="text" 
-        [(ngModel)]="searchQuery"
-        (keyup.enter)="search()"
-        placeholder="search for books..."
-        class="search-input">
-      <button (click)="search()" class="search-button">
-        search
-      </button>
+   <div class="controls">
+    <div class="per-page">
+      <label>items per page:</label>
+      <select [(ngModel)]="itemsPerPage" (change)="onItemsPerPageChange(itemsPerPage)">
+        <option [value]="5">5</option>
+        <option [value]="10">10</option>
+        <option [value]="20">20</option>
+        <option [value]="50">50</option>
+      </select>
+    </div>
+    <div class="results-info" *ngIf="!loading">
+      showing {{ books.length }} of {{ totalItems }} results
     </div>
   </div>
 
-  <div *ngIf="loading$ | async" class="loading">
-    <p>loading books...</p>
+   <div *ngIf="loading" class="loading">
+    loading books...
   </div>
 
-  <div *ngIf="error$ | async as error" class="error">
-    <p>{{ error }}</p>
-    <p *ngIf="!(online$ | async)">check your internet connection</p>
+   <div *ngIf="error" class="error">
+    {{ error }}
   </div>
 
-  <div *ngIf="!(loading$ | async) && !(error$ | async)" class="items-grid">
-    <app-item-card 
-      *ngFor="let item of items$ | async" 
-      [book]="item">
-    </app-item-card>
+   <div *ngIf="!loading && !error && books.length > 0" class="books-grid">
+    <div *ngFor="let book of books" class="book-item">
+      <a [routerLink]="['/items', book.key.replace('/works/', '')]" class="book-link">
+        <img [src]="getCoverUrl(book.cover_i)" [alt]="book.title" class="book-cover">
+        <div class="book-info">
+          <h3>{{ book.title }}</h3>
+          <p class="author" *ngIf="book.author_name && book.author_name.length > 0">
+            {{ book.author_name[0] }}
+          </p>
+          <p class="year" *ngIf="book.first_publish_year">
+            {{ book.first_publish_year }}
+          </p>
+        </div>
+      </a>
+    </div>
+  </div>
+ 
+  <div *ngIf="!loading && !error && books.length === 0" class="empty">
+    no books found
   </div>
 
-  <div *ngIf="!(loading$ | async) && !(error$ | async) && (items$ | async)?.length === 0" class="empty-state">
-    <p>no books found</p>
+ 
+  <div *ngIf="!loading && totalPages > 1" class="pagination">
+    <button 
+      (click)="onPageChange(currentPage - 1)" 
+      [disabled]="currentPage === 1"
+      class="page-btn"
+    >
+      previous
+    </button>
+    
+    <span class="page-info">
+      page {{ currentPage }} of {{ totalPages }}
+    </span>
+    
+    <button 
+      (click)="onPageChange(currentPage + 1)" 
+      [disabled]="currentPage === totalPages"
+      class="page-btn"
+    >
+      next
+    </button>
   </div>
 </div>

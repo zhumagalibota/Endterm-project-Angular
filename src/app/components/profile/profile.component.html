@@ -1,39 +1,89 @@
-<div class="profile-container">
-  <div class="profile-card">
-    <h1>profile</h1>
+<div class="profile-container" *ngIf="user$ | async as user">
+  <div class="profile-header">
+    <h1>my profile</h1>
+  </div>
 
-    <div *ngIf="loading" class="loading">
-      <p>loading...</p>
+  <div class="profile-content" *ngIf="profile$ | async as profile">
+ 
+    <div class="profile-picture-section">
+      <div class="picture-container">
+        <img 
+          *ngIf="profile.profilePictureUrl; else defaultAvatar"
+          [src]="profile.profilePictureUrl" 
+          alt="Profile picture"
+          class="profile-picture"
+          (error)="$event.target.src='https://via.placeholder.com/200x200?text=No+Image'"
+        >
+        <ng-template #defaultAvatar>
+          <div class="default-avatar">
+            <span>{{ user.email?.charAt(0) }}</span>
+          </div>
+        </ng-template>
+      </div>
+      
+      <div class="picture-actions">
+        <label for="picture-upload" class="upload-button" *ngIf="!uploadingPicture">
+          {{ profile.profilePictureUrl ? 'change picture' : 'upload picture' }}
+        </label>
+        <input 
+          type="file" 
+          id="picture-upload" 
+          accept=".jpg,.jpeg,.png"
+          (change)="onFileSelected($event)"
+          style="display: none;"
+        >
+        
+        <button 
+          *ngIf="profile.profilePictureUrl && !uploadingPicture" 
+          (click)="deleteProfilePicture()"
+          class="delete-button"
+        >
+          delete picture
+        </button>
+        
+        <div *ngIf="uploadingPicture" class="uploading">
+          uploading... please wait
+        </div>
+        
+        <div *ngIf="uploadSuccess" class="upload-success">
+          upload successful!
+        </div>
+        
+        <div *ngIf="uploadError" class="upload-error">
+          {{ uploadError }}
+        </div>
+      </div>
+      
+      <p class="picture-info">
+        accepted formats: .jpg, .png<br>
+        max size: 5MB
+      </p>
     </div>
-
-    <div *ngIf="!loading && user" class="user-info">
-      <div class="info-item">
-        <span class="label">email:</span>
-        <span class="value">{{ user.email }}</span>
+ 
+    <div class="profile-info-section">
+      <div class="info-group">
+        <label>email</label>
+        <p>{{ user.email }}</p>
       </div>
 
-      <div class="info-item">
-        <span class="label">user id:</span>
-        <span class="value">{{ user.uid }}</span>
+      <div class="info-group">
+        <label>user id</label>
+        <p class="small-text">{{ user.uid }}</p>
       </div>
 
-      <div class="info-item" *ngIf="user.metadata?.creationTime">
-        <span class="label">created:</span>
-        <span class="value">{{ user.metadata.creationTime | date:'short' }}</span>
+      <div class="info-group">
+        <label>member since</label>
+        <p>{{ user.metadata.creationTime }}</p>
       </div>
 
-      <div class="info-item" *ngIf="user.metadata?.lastSignInTime">
-        <span class="label">last sign in:</span>
-        <span class="value">{{ user.metadata.lastSignInTime | date:'short' }}</span>
+      <div class="info-group">
+        <label>favorites</label>
+        <p>{{ favoritesCount$ | async }} books</p>
       </div>
 
-      <button (click)="logout()" class="logout-btn">
-        logout
+      <button (click)="logout()" class="logout-button">
+        log out
       </button>
-    </div>
-
-    <div *ngIf="!loading && !user" class="no-user">
-      <p>no user found</p>
     </div>
   </div>
 </div>

@@ -1,52 +1,20 @@
 <nav class="navbar">
   <div class="nav-container">
-    <a routerLink="/" class="logo">
-      readfree
-    </a>
-    <ul class="nav-links">
-      <li>
-        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">
-          home
-        </a>
-      </li>
-      <li>
-        <a routerLink="/about" routerLinkActive="active">
-          about
-        </a>
-      </li>
-      <li>
-        <a routerLink="/items" routerLinkActive="active">
-          books
-        </a>
-      </li>
+    <a routerLink="/" class="logo">book library</a>
+    
+    <div class="nav-links">
+      <a routerLink="/items" routerLinkActive="active">browse</a>
+      <a routerLink="/favorites" routerLinkActive="active">favorites</a>
+      <a routerLink="/about" routerLinkActive="active">about</a>
       
-      <!-- Show when NOT logged in -->
-      <ng-container *ngIf="!user">
-        <li>
-          <a routerLink="/login" routerLinkActive="active">
-            login
-          </a>
-        </li>
-        <li>
-          <a routerLink="/signup" routerLinkActive="active">
-            signup
-          </a>
-        </li>
+      <ng-container *ngIf="user$ | async as user; else guestLinks">
+        <a routerLink="/profile" routerLinkActive="active">profile</a>
       </ng-container>
-
-      <!-- Show when logged in -->
-      <ng-container *ngIf="user">
-        <li>
-          <a routerLink="/profile" routerLinkActive="active">
-            profile
-          </a>
-        </li>
-        <li>
-          <button (click)="logout()" class="logout-link">
-            logout
-          </button>
-        </li>
-      </ng-container>
-    </ul>
+      
+      <ng-template #guestLinks>
+        <a routerLink="/login" routerLinkActive="active">login</a>
+        <a routerLink="/signup" routerLinkActive="active">signup</a>
+      </ng-template>
+    </div>
   </div>
 </nav>

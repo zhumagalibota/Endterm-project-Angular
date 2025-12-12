@@ -9,7 +9,6 @@
         "files": [
           "/favicon.ico",
           "/index.html",
-          "/manifest.webmanifest",
           "/*.css",
           "/*.js"
         ]
@@ -22,41 +21,23 @@
       "resources": {
         "files": [
           "/assets/**",
-          "/*.(svg|cur|jpg|jpeg|png|apng|webp|avif|gif|otf|ttf|woff|woff2)"
+          "/*.(eot|svg|cur|jpg|png|webp|gif|otf|ttf|woff|woff2|ani)"
         ]
       }
     }
   ],
   "dataGroups": [
     {
-      "name": "api-books",
+      "name": "api-cache",
       "urls": [
-        "https://openlibrary.org/search.json**",
-        "https://openlibrary.org/works/**"
-      ],
-      "cacheConfig": {
-        "strategy": "freshness",
-        "maxSize": 100,
-        "maxAge": "1d",
-        "timeout": "5s"
-      }
-    },
-    {
-      "name": "api-covers",
-      "urls": [
+        "https://openlibrary.org/**",
         "https://covers.openlibrary.org/**"
       ],
       "cacheConfig": {
-        "strategy": "performance",
-        "maxSize": 50,
-        "maxAge": "7d"
+        "maxSize": 100,
+        "maxAge": "1d",
+        "strategy": "freshness"
       }
     }
-  ],
-  "navigationUrls": [
-    "/**",
-    "!/**/*.*",
-    "!/**/*__*",
-    "!/**/*__*/**"
   ]
 }

@@ -1,5 +1,5 @@
 import { createReducer, on } from '@ngrx/store';
-import { Book, BookDetails } from '../../services/items.service';
+import { Book, BookDetails } from '../../interfaces/book.interface';
 import * as ItemsActions from './items.actions';
 
 export interface ItemsState {
@@ -22,50 +22,49 @@ export const initialState: ItemsState = {
 
 export const itemsReducer = createReducer(
   initialState,
-
+   
   on(ItemsActions.loadItems, (state) => ({
     ...state,
     listLoading: true,
     listError: null
   })),
-
+  
   on(ItemsActions.loadItemsSuccess, (state, { items }) => ({
     ...state,
     items,
     listLoading: false,
     listError: null
   })),
-
+  
   on(ItemsActions.loadItemsFailure, (state, { error }) => ({
     ...state,
     items: [],
     listLoading: false,
     listError: error
   })),
-
+ 
   on(ItemsActions.loadItem, (state) => ({
     ...state,
     detailsLoading: true,
     detailsError: null
   })),
-
+  
   on(ItemsActions.loadItemSuccess, (state, { item }) => ({
     ...state,
     selectedItem: item,
     detailsLoading: false,
     detailsError: null
   })),
-
+  
   on(ItemsActions.loadItemFailure, (state, { error }) => ({
     ...state,
     selectedItem: null,
     detailsLoading: false,
     detailsError: error
   })),
-
+   
   on(ItemsActions.clearSelectedItem, (state) => ({
     ...state,
-    selectedItem: null,
-    detailsError: null
+    selectedItem: null
   }))
 );

@@ -1,100 +1,71 @@
 <div class="details-container">
-  <div *ngIf="loading$ | async" class="loading">
-    <p>loading book details...</p>
+  <div *ngIf="loading" class="loading">
+    loading book details...
   </div>
 
-  <div *ngIf="error$ | async as error" class="error">
-    <p>{{ error }}</p>
-    <button (click)="browseMore()" class="action-button">
-      browse more books
-    </button>
+
+  <div *ngIf="error" class="error">
+    {{ error }}
   </div>
 
-  <div *ngIf="!(loading$ | async) && !(error$ | async) && (item$ | async) as item" class="details-content">
-    <div class="details-header">
-      <button (click)="goBack()" class="back-button">
-        back
+  <div *ngIf="book && !loading" class="details-content">
+    
+    <div class="cover-section">
+      <img [src]="getCoverUrl()" [alt]="book.title" class="cover-image">
+      
+      <button 
+        (click)="toggleFavorite()" 
+        class="favorite-btn"
+        [disabled]="isToggling"
+      >
+        <span *ngIf="!isToggling">
+          {{ (isFavorite$ | async) ? 'remove from favorites' : 'add to favorites' }}
+        </span>
+        <span *ngIf="isToggling">
+          updating...
+        </span>
       </button>
     </div>
 
-    <div class="details-grid">
-      <div class="cover-section">
-        <img 
-          *ngIf="getCoverUrl(item)" 
-          [src]="getCoverUrl(item)" 
-          [alt]="item.title"
-          class="cover-image">
-        <div *ngIf="!getCoverUrl(item)" class="no-cover">
-          no cover available
-        </div>
+    <div class="info-section">
+      
+      <h1>{{ book.title }}</h1>
+      
+      <h2 *ngIf="book.subtitle">{{ book.subtitle }}</h2>
+      
+      <div class="field">
+        <label>Authors</label>
+        <p>{{ getAuthors() }}</p>
+      </div>
+      
+      <div class="field" *ngIf="book.description">
+        <label>Description</label>
+        <p class="description">{{ book.description }}</p>
+      </div>
+      
+      <div class="field" *ngIf="book.first_publish_date">
+        <label>First Published</label>
+        <p>{{ book.first_publish_date }}</p>
+      </div>
+      
+      <div class="field" *ngIf="book.subjects && book.subjects.length > 0">
+        <label>Subjects</label>
+        <p>{{ book.subjects.slice(0, 5).join(', ') }}</p>
+      </div>
+      
+      <div class="field" *ngIf="book.publishers && book.publishers.length > 0">
+        <label>Publishers</label>
+        <p>{{ book.publishers.join(', ') }}</p>
+      </div>
+      
+      <div class="field" *ngIf="book.number_of_pages">
+        <label>Pages</label>
+        <p>{{ book.number_of_pages }}</p>
       </div>
 
-      <div class="info-section">
-        <h1>{{ item.title }}</h1>
-        <p *ngIf="item.subtitle" class="subtitle">{{ item.subtitle }}</p>
-
-        <div class="info-item">
-          <span class="label">author:</span>
-          <span class="value">{{ getAuthors(item) }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.first_publish_date">
-          <span class="label">first published:</span>
-          <span class="value">{{ item.first_publish_date }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.number_of_pages">
-          <span class="label">pages:</span>
-          <span class="value">{{ item.number_of_pages }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.publishers && item.publishers.length > 0">
-          <span class="label">publishers:</span>
-          <span class="value">{{ item.publishers.join(', ') }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.isbn_13 && item.isbn_13.length > 0">
-          <span class="label">isbn-13:</span>
-          <span class="value">{{ item.isbn_13[0] }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.isbn_10 && item.isbn_10.length > 0">
-          <span class="label">isbn-10:</span>
-          <span class="value">{{ item.isbn_10[0] }}</span>
-        </div>
-
-        <div class="info-item" *ngIf="item.physical_format">
-          <span class="label">format:</span>
-          <span class="value">{{ item.physical_format }}</span>
-        </div>
-
-        <div class="description" *ngIf="getDescription(item)">
-          <h2>description</h2>
-          <p>{{ getDescription(item) }}</p>
-        </div>
-
-        <div class="subjects" *ngIf="item.subjects && item.subjects.length > 0">
-          <h2>subjects</h2>
-          <div class="tags">
-            <span *ngFor="let subject of item.subjects.slice(0, 10)" class="tag">
-              {{ subject }}
-            </span>
-          </div>
-        </div>
-
-        <div class="actions">
-          <button (click)="browseMore()" class="action-button">
-            browse more books
-          </button>
-        </div>
-      </div>
+      <a routerLink="/items" class="back-btn">
+        back to list
+      </a>
     </div>
-  </div>
-
-  <div *ngIf="!(loading$ | async) && !(error$ | async) && !(item$ | async)" class="not-found">
-    <p>book not found</p>
-    <button (click)="browseMore()" class="action-button">
-      browse more books
-    </button>
   </div>
 </div>

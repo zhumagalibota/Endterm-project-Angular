@@ -9,32 +9,32 @@ import * as ItemsActions from './items.actions';
 export class ItemsEffects {
   private actions$ = inject(Actions);
   private itemsService = inject(ItemsService);
-
+  
   loadItems$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ItemsActions.loadItems),
       switchMap(({ query }) =>
         this.itemsService.getItems(query).pipe(
-          map((items) => ItemsActions.loadItemsSuccess({ items })),
+          map((result) => ItemsActions.loadItemsSuccess({ items: result.books })),
           catchError((error) =>
             of(ItemsActions.loadItemsFailure({ 
-              error: error.message || 'failed to load items' 
+              error: error.message 
             }))
           )
         )
       )
     )
   );
-
+  
   loadItem$ = createEffect(() =>
     this.actions$.pipe(
       ofType(ItemsActions.loadItem),
       switchMap(({ id }) =>
         this.itemsService.getItemById(id).pipe(
           map((item) => ItemsActions.loadItemSuccess({ item })),
-          catchError((error) =>
+          catchError((error) => 
             of(ItemsActions.loadItemFailure({ 
-              error: error.message || 'failed to load item details' 
+              error: error.message 
             }))
           )
         )

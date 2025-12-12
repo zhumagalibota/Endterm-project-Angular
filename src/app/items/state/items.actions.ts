@@ -1,6 +1,7 @@
 import { createAction, props } from '@ngrx/store';
-import { Book, BookDetails } from '../../services/items.service';
+import { Book, BookDetails } from '../../interfaces/book.interface';
 
+ 
 export const loadItems = createAction(
   '[Items List] Load Items',
   props<{ query?: string }>()
@@ -16,7 +17,7 @@ export const loadItemsFailure = createAction(
   props<{ error: string }>()
 );
 
-// Load Single Item Actions
+ 
 export const loadItem = createAction(
   '[Item Details] Load Item',
   props<{ id: string }>()
@@ -31,7 +32,7 @@ export const loadItemFailure = createAction(
   '[Item Details] Load Item Failure',
   props<{ error: string }>()
 );
-
+ 
 export const clearSelectedItem = createAction(
   '[Item Details] Clear Selected Item'
 );

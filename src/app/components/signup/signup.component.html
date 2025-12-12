@@ -1,58 +1,112 @@
 <div class="signup-container">
-  <div class="signup-card">
-    <h1>sign up</h1>
-    
-    <form (ngSubmit)="signup()">
-      <div class="form-group">
-        <label for="email">email</label>
-        <input 
-          type="email" 
-          id="email"
-          [(ngModel)]="email"
-          name="email"
-          placeholder="your@email.com"
-          [disabled]="loading"
-          required>
-      </div>
 
-      <div class="form-group">
-        <label for="password">password</label>
-        <input 
-          type="password" 
-          id="password"
-          [(ngModel)]="password"
-          name="password"
-          placeholder="password"
-          [disabled]="loading"
-          required>
-      </div>
-
-      <div class="form-group">
-        <label for="confirmPassword">confirm password</label>
-        <input 
-          type="password" 
-          id="confirmPassword"
-          [(ngModel)]="confirmPassword"
-          name="confirmPassword"
-          placeholder="confirm password"
-          [disabled]="loading"
-          required>
-      </div>
-
-      <div *ngIf="error" class="error-message">
-        {{ error }}
-      </div>
-
-      <button 
-        type="submit" 
-        [disabled]="loading"
-        class="submit-btn">
-        {{ loading ? 'loading...' : 'sign up' }}
-      </button>
-    </form>
-
-    <div class="link-section">
-      <p>already have an account? <a routerLink="/login">login</a></p>
-    </div>
+  <div class="form-header">
+    <h1>create account</h1>
+    <p>sign up to save your favorite books</p>
   </div>
+
+  <form (ngSubmit)="signup()" class="signup-form">
+ 
+    <div class="form-group">
+      <label for="email">email address</label>
+      <input
+        type="email"
+        id="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="you@example.com"
+        required
+        [disabled]="loading"
+        autocomplete="email"
+      />
+    </div>
+
+
+    <div class="form-group">
+      <label for="password">password</label>
+      <div class="password-input-wrapper">
+        <input
+          [type]="showPassword ? 'text' : 'password'"
+          id="password"
+          name="password"
+          [(ngModel)]="password"
+          placeholder="at least 8 characters"
+          required
+          [disabled]="loading"
+          autocomplete="new-password"
+        />
+        
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="togglePasswordVisibility()"
+          [disabled]="loading"
+        >
+          {{ showPassword ? 'hide' : 'show' }}
+        </button>
+      </div>
+      
+    
+      <div class="password-strength" *ngIf="password.length > 0">
+        <div class="strength-bar">
+          <div 
+            class="strength-fill" 
+            [class.weak]="getPasswordStrength() === 'weak'"
+            [class.medium]="getPasswordStrength() === 'medium'"
+            [class.strong]="getPasswordStrength() === 'strong'"
+          ></div>
+        </div>
+        <span class="strength-text">{{ getPasswordStrength() }}</span>
+      </div>
+
+      <ul class="password-requirements" *ngIf="!loading">
+        <li>at least 8 characters</li>
+        <li>at least 1 special character (!@#$%^&*)</li>
+        <li>at least 1 number (0-9)</li>
+      </ul>
+    </div>
+
+    <div class="form-group">
+      <label for="confirmPassword">confirm password</label>
+      <div class="password-input-wrapper">
+        <input
+          [type]="showConfirmPassword ? 'text' : 'password'"
+          id="confirmPassword"
+          name="confirmPassword"
+          [(ngModel)]="confirmPassword"
+          placeholder="enter password again"
+          required
+          [disabled]="loading"
+          autocomplete="new-password"
+        />
+        <button
+          type="button"
+          class="toggle-password"
+          (click)="toggleConfirmPasswordVisibility()"
+          [disabled]="loading"
+        >
+          {{ showConfirmPassword ? 'hide' : 'show' }}
+        </button>
+      </div>
+    </div>
+
+    <div class="error-message" *ngIf="error">
+      {{ error }}
+    </div>
+
+ 
+    <button
+      type="submit"
+      class="submit-button"
+      [disabled]="loading"
+    >
+      {{ loading ? 'signing up...' : 'sign up' }}
+    </button>
+
+    
+    <div class="login-link">
+      already have an account? 
+      <a routerLink="/login">log in</a>
+    </div>
+  </form>
 </div>

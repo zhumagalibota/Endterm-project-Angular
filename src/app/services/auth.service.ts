@@ -1,74 +1,121 @@
 import { Injectable, inject } from '@angular/core';
+import { Auth, authState } from '@angular/fire/auth';
 import { 
-  Auth, 
-  createUserWithEmailAndPassword, 
-  signInWithEmailAndPassword, 
-  signOut, 
-  user,
+  createUserWithEmailAndPassword,
+  signInWithEmailAndPassword,
+  signOut,
   User
 } from '@angular/fire/auth';
-import { Observable, from } from 'rxjs';
-import { map } from 'rxjs/operators';
-
+import { Observable, from, throwError } from 'rxjs';
+import { catchError, map } from 'rxjs/operators';
+ 
 @Injectable({
-  providedIn: 'root'
+  providedIn: 'root'  
 })
 export class AuthService {
-  private auth: Auth = inject(Auth);
-  
-  // Changed from authState() to user()
-  currentUser$ = user(this.auth);
+ 
+  private auth = inject(Auth);
 
-  signup(email: string, password: string): Observable<User> {
+ 
+  currentUser$: Observable<User | null> = authState(this.auth);
+
+ 
+  signup(email: string, password: string): Observable<any> {
+    
+    const passwordValidation = this.validatePassword(password);
+   
+    if (!passwordValidation.valid) {
+      return throwError(() => new Error(passwordValidation.error || 'invalid password'));
+    }
+
+   
     return from(
       createUserWithEmailAndPassword(this.auth, email, password)
-        .then((userCredential) => userCredential.user)
-        .catch((error: any) => {
-          throw this.handleError(error);
-        })
+    ).pipe(
+       catchError((error) => this.handleAuthError(error))
     );
   }
-
-  login(email: string, password: string): Observable<User> {
-    return from(
+ 
+  login(email: string, password: string): Observable<any> {
+     return from(
       signInWithEmailAndPassword(this.auth, email, password)
-        .then((userCredential) => userCredential.user)
-        .catch((error: any) => {
-          throw this.handleError(error);
-        })
+    ).pipe(
+       catchError((error) => this.handleAuthError(error))
     );
   }
 
+ 
   logout(): Observable<void> {
-    return from(signOut(this.auth));
+    return from(signOut(this.auth)).pipe(
+      catchError((error) => {
+        console.error('Logout error:', error);
+        return throwError(() => new Error('failed to logout'));
+      })
+    );
   }
 
-  private handleError(error: any): string {
-    let message = 'an error occurred';
-    
+   
+  validatePassword(password: string): { valid: boolean; error?: string } {
+ 
+    if (password.length < 8) {
+      return { 
+        valid: false, 
+        error: 'password must be at least 8 characters' 
+      };
+    }
+ 
+    const hasSpecialChar = /[!@#$%^&*()_+\-=\[\]{};':"\\|,.<>\/?]/.test(password);
+    if (!hasSpecialChar) {
+      return { 
+        valid: false, 
+        error: 'password must contain at least one special character (!@#$%^&*)' 
+      };
+    }
+
+   
+    const hasNumber = /[0-9]/.test(password);
+    if (!hasNumber) {
+      return { 
+        valid: false, 
+        error: 'password must contain at least one number' 
+      };
+    }
+
+     return { valid: true };
+  }
+
+  
+  private handleAuthError(error: any): Observable<never> {
+    console.error('Auth error:', error);
+ 
+    let errorMessage = 'authentication failed';
+
     switch (error.code) {
       case 'auth/email-already-in-use':
-        message = 'email already in use';
+        errorMessage = 'email is already registered';
         break;
       case 'auth/invalid-email':
-        message = 'invalid email address';
+        errorMessage = 'invalid email format';
         break;
       case 'auth/weak-password':
-        message = 'password too weak';
+        errorMessage = 'password is too weak';
         break;
       case 'auth/user-not-found':
-        message = 'user not found';
+        errorMessage = 'email not found';
         break;
       case 'auth/wrong-password':
-        message = 'incorrect password';
+        errorMessage = 'incorrect password';
         break;
       case 'auth/invalid-credential':
-        message = 'invalid credentials';
+        errorMessage = 'invalid email or password';
+        break;
+      case 'auth/too-many-requests':
+        errorMessage = 'too many attempts. try again later';
         break;
       default:
-        message = error.message || 'authentication failed';
+        errorMessage = error.message || 'authentication failed';
     }
-    
-    return message;
+ 
+    return throwError(() => new Error(errorMessage));
   }
 }

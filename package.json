@@ -30,6 +30,7 @@
     "@angular/forms": "^20.3.15",
     "@angular/platform-browser": "^20.3.15",
     "@angular/platform-server": "^20.3.15",
+    "@angular/pwa": "^20.3.13",
     "@angular/router": "^20.3.15",
     "@angular/service-worker": "^20.3.15",
     "@angular/ssr": "^20.3.13",
